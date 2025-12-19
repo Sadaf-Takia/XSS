@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Reflected XSS - Vulnerable</title>
+</head>
+
+<body>
+    <h2>Reflected XSS – Vulnerable</h2>
+
+    <p id="greet">Hello, </p>
+
+    <form method="GET">
+        <input type="text" name="name" placeholder="Enter payload or name">
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+
+        // ❌ VULNERABLE: Directly injects user input into HTML
+        if (name) {
+            document.getElementById('greet').innerHTML += name;
+        }
+    </script>
+</body>
+
+</html>

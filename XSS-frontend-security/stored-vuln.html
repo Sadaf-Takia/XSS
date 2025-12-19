@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Stored XSS - Vulnerable</title>
+</head>
+
+<body>
+    <h2>Stored XSS – Vulnerable</h2>
+
+    <textarea id="comment"></textarea>
+    <button id="post">Post</button>
+
+    <div id="comments"></div>
+
+    <script>
+        let store = [];
+
+        document.getElementById('post').addEventListener('click', () => {
+            const c = document.getElementById('comment').value;
+            store.push(c);  // ❌ stored without sanitizing
+            render();
+        });
+
+        function render() {
+            const div = document.getElementById('comments');
+            div.innerHTML = "";
+            store.forEach(item => {
+                div.innerHTML += `<p>${item}</p>`;   // ❌ unsafe: innerHTML
+            });
+        }
+    </script>
+</body>
+
+</html>
